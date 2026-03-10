@@ -1,0 +1,79 @@
+<div class="game-wrapper"
+     data-controller="word-game"
+     data-word-game-random-word-url-value="<%= random_word_path %>">
+
+  <%# ── START SCREEN ─────────────────────────────────────────────────── %>
+  <div data-word-game-target="startScreen" class="screen">
+    <h1 class="game-title">Word Flash</h1>
+    <p class="game-subtitle">Expand your English vocabulary</p>
+
+    <div class="option-group">
+      <label class="option-label">Duration</label>
+      <div class="btn-group">
+        <button class="btn btn--select btn--active"
+                data-word-game-target="durationButtons"
+                data-action="click->word-game#selectDuration"
+                data-value="60">1 min</button>
+        <button class="btn btn--select"
+                data-word-game-target="durationButtons"
+                data-action="click->word-game#selectDuration"
+                data-value="120">2 min</button>
+        <button class="btn btn--select"
+                data-word-game-target="durationButtons"
+                data-action="click->word-game#selectDuration"
+                data-value="180">3 min</button>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <label class="option-label">Difficulty</label>
+      <div class="btn-group">
+        <button class="btn btn--select btn--active"
+                data-word-game-target="difficultyButtons"
+                data-action="click->word-game#selectDifficulty"
+                data-value="easy">Easy</button>
+        <button class="btn btn--select"
+                data-word-game-target="difficultyButtons"
+                data-action="click->word-game#selectDifficulty"
+                data-value="medium">Medium</button>
+        <button class="btn btn--select"
+                data-word-game-target="difficultyButtons"
+                data-action="click->word-game#selectDifficulty"
+                data-value="hard">Hard</button>
+      </div>
+    </div>
+
+    <button class="btn btn--primary" data-action="click->word-game#start">
+      Start
+    </button>
+  </div>
+
+  <%# ── ACTIVE SCREEN ───────────────────────────────────────────────── %>
+  <div data-word-game-target="activeScreen" class="screen hidden">
+    <div class="timer-bar-track">
+      <div class="timer-bar" data-word-game-target="timerBar"></div>
+    </div>
+
+    <div class="countdown" data-word-game-target="countdown">0:00</div>
+
+    <div class="word-card" data-word-game-target="wordCard">
+      <div class="word" data-word-game-target="wordDisplay">—</div>
+      <div class="translation" data-word-game-target="translationDisplay"></div>
+    </div>
+
+    <div class="word-timer">
+      Next word in <span data-word-game-target="wordCountdown">15</span>s
+    </div>
+  </div>
+
+  <%# ── DONE SCREEN ─────────────────────────────────────────────────── %>
+  <div data-word-game-target="doneScreen" class="screen hidden">
+    <div class="done-icon">&#10003;</div>
+    <h2 class="done-title">Time's up!</h2>
+    <p class="done-subtitle">Great practice session!</p>
+    <button class="btn btn--primary" data-action="click->word-game#reset">
+      Play Again
+    </button>
+  </div>
+
+</div>
